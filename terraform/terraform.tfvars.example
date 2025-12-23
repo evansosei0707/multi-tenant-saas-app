@@ -1,0 +1,28 @@
+# Copy this file to terraform.tfvars and update with your values
+
+project_name = "multi-tenant-saas"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+# Must be globally unique across all AWS Cognito domains
+cognito_domain_prefix = "my-unique-saas-app-123"
+
+# Custom domain configuration (optional)
+# Leave empty for initial deployment with CloudFront default domain
+# Once you add your domain, uncomment this line:
+custom_domain = "my-projects-aws.site"
+
+# If empty above, the following will be used:
+# - CloudFront: <random>.cloudfront.net
+# - API Gateway: <random>.execute-api.us-east-1.amazonaws.com
+#
+# If custom_domain is set:
+# - CloudFront: my-projects-aws.site
+# - API Gateway: api.my-projects-aws.site
+
+common_tags = {
+  Project     = "Multi-Tenant-SaaS"
+  ManagedBy   = "Terraform"
+  Environment = "dev"
+  Owner       = "YourName"
+}
